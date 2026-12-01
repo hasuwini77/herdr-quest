@@ -1,0 +1,31 @@
+#!/bin/sh
+# Launcher. Resolves a real node binary even when `node` is only a shell
+# function from a version manager (nvm's lazy loader hangs when a script
+# calls it non-interactively).
+set -eu
+
+# Resolve our own symlink chain by hand: install.sh links this into
+# ~/.local/bin, and `readlink -f` is not portable to older macOS.
+self=$0
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case $link in
+    /*) self=$link ;;
+    *) self=$(CDPATH='' cd -- "$(dirname -- "$self")" && pwd)/$link ;;
+  esac
+done
+dir=$(CDPATH='' cd -- "$(dirname -- "$self")/.." && pwd)
+
+node_bin="${HERDQUEST_NODE:-}"
+if [ -z "$node_bin" ]; then
+  for cand in "$HOME"/.nvm/versions/node/*/bin/node /usr/local/bin/node \
+              /opt/homebrew/bin/node /usr/bin/node; do
+    [ -x "$cand" ] && node_bin="$cand" && break
+  done
+fi
+if [ -z "$node_bin" ] && command -v node >/dev/null 2>&1; then node_bin=node; fi
+if [ -z "$node_bin" ]; then
+  echo "herdquest: no node binary found (set HERDQUEST_NODE)" >&2
+  exit 1
+fi
+exec "$node_bin" "$dir/src/main.js" "$@"

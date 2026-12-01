@@ -1,0 +1,28 @@
+id = "hasuwini77.herdquest"
+name = "herdquest"
+version = "0.7.0"
+min_herdr_version = "0.8.0"
+description = "Watch your agents as an RPG party on one field — a pixel hero per agent, a camp per repo"
+platforms = ["linux", "macos"]
+
+# A plugin-owned pane, so Herdr manages the lifecycle instead of the plugin
+# splitting panes by hand.
+[[panes]]
+id = "map"
+title = "herdquest"
+placement = "split"
+command = ["sh", "run.sh"]
+
+[[actions]]
+id = "open"
+title = "Open herdquest"
+contexts = ["workspace"]
+command = ["herdr", "plugin", "pane", "open", "--plugin", "hasuwini77.herdquest",
+           "--entrypoint", "map", "--placement", "split", "--focus"]
+
+[[actions]]
+id = "open-zoomed"
+title = "Open herdquest (zoomed)"
+contexts = ["workspace"]
+command = ["herdr", "plugin", "pane", "open", "--plugin", "hasuwini77.herdquest",
+           "--entrypoint", "map", "--placement", "zoomed", "--focus"]
