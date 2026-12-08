@@ -1,6 +1,6 @@
 {
   "name": "herdquest",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Your Herdr agents as an RPG party on one tiled overworld, in the terminal",
   "type": "commonjs",
   "bin": {

@@ -1,6 +1,6 @@
 id = "hasuwini77.herdquest"
 name = "herdquest"
-version = "0.7.0"
+version = "0.7.1"
 min_herdr_version = "0.8.0"
 description = "Watch your agents as an RPG party on one field — a pixel hero per agent, a camp per repo"
 platforms = ["linux", "macos"]
