@@ -1,5 +1,7 @@
 # herdquest
 
+[![test](https://github.com/hasuwini77/herdr-quest/actions/workflows/test.yml/badge.svg)](https://github.com/hasuwini77/herdr-quest/actions/workflows/test.yml)
+
 Your [Herdr](https://herdr.dev) agents, as an RPG party on one shared field —
 in the terminal.
 
