@@ -25,6 +25,8 @@ of the way entirely when everything already fits.
 The field runs on **your wall clock**: warm at dawn, neutral at noon, amber at
 dusk, and blue and firefly-lit at night. `--time 23:00` pins it.
 
+![herdquest demo: heroes beating training dummies, one blocked agent under a red exclamation mark](docs/demo.gif)
+
 ![herdquest at night](docs/night.png)
 
 ![herdquest](docs/screenshot.png)
@@ -59,6 +61,15 @@ quantised to four-pixel steps reads as a staircase rather than as sharp. Then
 tree groves, ponds that glint, a lake with a beach and a foam line, a bridge,
 and butterflies — fireflies after dark — that don't cost a single byte of
 state.
+
+## Try it in 10 seconds (no Herdr needed)
+
+```sh
+git clone https://github.com/hasuwini77/herdr-quest.git
+cd herdr-quest && ./bin/herdquest --demo
+```
+
+A synthetic herd with every state on the field at once. Press `q` to quit.
 
 ## Install
 
